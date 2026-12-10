@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# Atelier Canvas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+人間が意図を持って作り込んだ「基準となる1ページ」のビジュアル設計（配色・背景模様・背景画像・余白・タイポグラフィ・M3 Expressive＋Webコンポーネント）をブラウザ上で組み立て、**AI 実装用の構造化プロンプト**へ変換する静的 Web スタジオです。
 
-Currently, two official plugins are available:
+## 主な機能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **背景レイヤー＆SVG模様エンジン（ページ全体＆各セクション個別）**
+  - ベース塗り（透過・単色・線形グラデーション・オーロラメッシュ）
+  - 12 種類の SVG/CSS パターン（ドット、方眼グリッド、斜線、ウェーブ、等高線、市松チェック、クロス、同心円リング、ダイヤ、ブロック目地、粒子ノイズ）を色・濃さ・サイズ・角度で調整
+  - 背景画像（ローカルファイルアップロード / 外部 URL / 内蔵抽象アート 6 種）＋ `cover`/`contain`・ぼかし・明度・カラーオーバーレイ・スクロール追従/固定
+- **M3 Expressive ＋ 汎用 Web セクション**
+  - 5 種のスターターテンプレートと 6 種のデザインスタイルプリセット、8 種のカラーパレット、5 種の書体ペア
+  - 全 25 種の配置コンポーネント＋セクション単位のレイアウト（縦積み / 2〜4 カラム / 左右スプリット / Bento / スマホ実機枠）と SVG ディバイダー（ウェーブ・斜め・カーブ）
+- **AI 用構造化プロンプト生成**
+  - 技術スタック非依存のビジュアル実装指示書をリアルタイム生成（他ページ展開ルールトグル・クリップボードコピー・`.md` 書き出し）
+- **BYOK AI アシスト＆保存**
+  - OpenAI 互換 / Gemini / Anthropic の API キーをブラウザローカルに保存してたたき台生成
+  - `localStorage` 自動保存および JSON エクスポート／インポート
 
-## React Compiler
+## ローカル開発・ビルド
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+静的ホスティング用成果物は `dist/` に出力されます（`vite.config.ts` で `base: './'` を設定済み）。
