@@ -811,7 +811,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
             />
           </div>
           <div>
-            <label className="studio-label">すりガラス Blur</label>
+            <label className="studio-label">すりガラスの強さ</label>
             <input
               type="number"
               min={0}
@@ -825,7 +825,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="studio-label">X オフセット</label>
+            <label className="studio-label">横位置調整</label>
             <input
               type="number"
               min={-120}
@@ -836,7 +836,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
             />
           </div>
           <div>
-            <label className="studio-label">Y オフセット</label>
+            <label className="studio-label">縦位置調整</label>
             <input
               type="number"
               min={-120}

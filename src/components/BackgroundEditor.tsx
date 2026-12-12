@@ -436,8 +436,8 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                   onChange={(e) => patchImage({ fit: e.target.value as 'cover' | 'contain' })}
                   className="studio-input text-xs"
                 >
-                  <option value="cover">全面カバー (cover)</option>
-                  <option value="contain">全体収める (contain)</option>
+                  <option value="cover">全面に広げる</option>
+                  <option value="contain">全体を収める</option>
                 </select>
               </div>
               <div>

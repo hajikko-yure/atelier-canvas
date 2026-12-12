@@ -81,9 +81,9 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: '見出しブロック',
         props: {
-          eyebrow: 'NEW APPROACH',
-          heading: '人肌のある設計を、1枚のキャンバスから。',
-          subheading: '背景の質感や光の抜け感まで自分の手で整えて、AI にそのまま渡せる基準デザインを作ります。',
+          eyebrow: 'NEW RELEASE',
+          heading: '毎日の仕事を、もっと心地よく整える。',
+          subheading: '必要な情報だけが自然と目に入る、軽やかなワークスペースを体験できます。',
           level: 'h1',
         },
       };
@@ -91,7 +91,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: '本文テキスト',
         props: {
-          text: 'テンプレート任せの画一的な見た目から抜け出すために、余白・背景模様・写真トーンのバランスをこの場で確認できます。',
+          text: 'プロジェクトの目的や進捗、共有メモをひとつの画面に整理し、チーム全員が同じ景色を見ながら動けるようにします。',
         },
       };
     case 'web-image':
@@ -101,7 +101,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
           src: BUILTIN_ART_PRESETS[0].dataUrl,
           sourceName: BUILTIN_ART_PRESETS[0].name,
           roleDescription: BUILTIN_ART_PRESETS[0].roleDescription,
-          caption: 'メインビジュアル（背景やカードに馴染む抽象グラフィック）',
+          caption: 'サービスの空気感を伝えるメインビジュアル',
           aspect: '16/10',
           fit: 'cover',
         },
@@ -112,8 +112,8 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
         props: {
           icon: 'layers',
           badge: '01',
-          title: '背景レイヤーを自在に重ねる',
-          body: '単色・メッシュグラデ・12種のSVG模様・写真＋ぼかしオーバーレイを組み合わせて、AIには作れない空気感を作れます。',
+          title: '情報をすっきり整理する',
+          body: '関連するメモやタスクをひとつのカードにまとめ、状況の変化をひと目で把握できます。',
           ctaText: '詳しく見る',
         },
       };
@@ -122,9 +122,9 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
         label: '数値・KPI',
         props: {
           items: [
-            { value: '12+', label: '背景パターン' },
-            { value: '100%', label: '静的ホスティング' },
-            { value: '1枚', label: '基準ページで展開' },
+            { value: '12,000+', label: '導入チーム数' },
+            { value: '99.9%', label: '稼働実績' },
+            { value: '38%', label: '会議時間の削減' },
           ],
         },
       };
@@ -132,12 +132,12 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: '料金プラン',
         props: {
-          plan: 'スタジオプラン',
+          plan: 'スタンダード',
           price: '¥2,400',
           unit: '/ 月',
           featured: true,
-          description: '個人制作から小規模チームのデザイン基盤に最適',
-          features: ['全テンプレート・背景模様利用可能', '複数デバイス同時プレビュー', 'AI プロンプト無制限出力'],
+          description: '個人制作から小規模チームの日常運用に最適',
+          features: ['無制限のプロジェクト作成', 'メンバー招待と権限管理', '履歴バックアップと書き出し'],
           ctaLabel: 'このプランで始める',
         },
       };
@@ -145,17 +145,17 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: '引用・レビュー',
         props: {
-          quote: 'AIに丸投げすると毎回同じ見た目になっていましたが、最初の1ページをここで組むだけで全体の質が劇的に変わりました。',
+          quote: '毎朝の朝会前にここを見るだけで、誰が何を進めているか自然に共有できるようになりました。',
           author: '高橋 栞',
-          role: 'プロダクトデザイナー',
+          role: 'プロダクトマネージャー',
         },
       };
     case 'web-faq':
       return {
         label: 'FAQ 項目',
         props: {
-          question: 'この1ページだけで複数ページのサイトが作れますか？',
-          answer: 'はい。出力プロンプトに「この基準ページのカラー・背景・余白ルールを他ページにも継承する」指示が含まれるため、AIが一貫したデザインで展開できます。',
+          question: '無料プランから途中でアップグレードできますか？',
+          answer: 'はい。作成済みのデータやメンバー設定をそのまま引き継いで、いつでもプランを切り替えられます。',
           open: true,
         },
       };
@@ -163,10 +163,10 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'フッター',
         props: {
-          brand: 'Atelier Studio',
-          tagline: 'クラフト感のある Web 体験を、すべてのページへ。',
-          links: ['プロダクト', '事例紹介', '料金', 'ドキュメント', 'お問い合わせ'],
-          copyright: '© 2026 Atelier Studio',
+          brand: 'Kaze Studio',
+          tagline: '日々の仕事に、心地よい余白を。',
+          links: ['プロダクト', '事例紹介', '料金', 'サポート', 'お問い合わせ'],
+          copyright: '© 2026 Kaze Studio',
         },
       };
     case 'web-spacer':
@@ -181,8 +181,8 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'トップアプリバー',
         props: {
-          title: 'Atelier',
-          links: ['特徴', 'ギャラリー', '料金', 'FAQ'],
+          title: 'Kaze Studio',
+          links: ['特徴', '事例', '料金', 'FAQ'],
           actionLabel: '無料で試す',
           showMenuIcon: true,
         },
@@ -203,7 +203,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'M3 ボタン',
         props: {
-          text: '今すぐデザインを始める',
+          text: '今すぐ始める',
           variant: 'filled',
           icon: 'arrow_forward',
         },
@@ -212,10 +212,10 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: '連結ボタングループ',
         props: {
-          primaryText: '基準ページを出力',
-          primaryIcon: 'auto_awesome',
-          secondaryText: 'ギャラリーを見る',
-          secondaryIcon: 'grid_view',
+          primaryText: 'アカウント作成',
+          primaryIcon: 'arrow_forward',
+          secondaryText: '資料を見る',
+          secondaryIcon: 'menu_book',
         },
       };
     case 'm3-fab':
@@ -231,7 +231,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'チップ群',
         props: {
-          chips: ['背景模様対応', '画像オーバーレイ', 'M3 Expressive', 'レスポンシブ'],
+          chips: ['すべて', '進行中', 'レビュー待ち', '完了'],
           selectedIndex: 0,
         },
       };
@@ -239,14 +239,14 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: '検索バー',
         props: {
-          placeholder: 'テンプレートやパターンを検索...',
+          placeholder: 'キーワードで検索...',
         },
       };
     case 'm3-tabs':
       return {
         label: 'タブ切り替え',
         props: {
-          tabs: ['概要', '仕様', 'レビュー'],
+          tabs: ['概要', '詳細', 'レビュー'],
           activeIndex: 0,
         },
       };
@@ -255,10 +255,10 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
         label: 'M3 カード',
         props: {
           variant: 'tonal',
-          eyebrow: 'FEATURE',
-          title: 'M3 Expressive カード',
-          body: '角丸とトーナルカラーによる柔らかな階層表現。背景模様の上でも読みやすさを保ちます。',
-          actionText: '詳細',
+          eyebrow: 'HIGHLIGHT',
+          title: '今週のピックアップ',
+          body: '更新されたドキュメントや最近のチェック項目をわかりやすくまとめて表示します。',
+          actionText: '詳細を見る',
         },
       };
     case 'm3-list':
@@ -266,9 +266,9 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
         label: 'M3 リスト',
         props: {
           items: [
-            { icon: 'palette', title: 'カラーロールと背景の統合', subtitle: 'ページとセクションのレイヤー設計' },
-            { icon: 'texture', title: 'SVG模様のリアルタイム調整', subtitle: '密度・不透明度・角度を直感変更' },
-            { icon: 'photo_library', title: '写真とオーバーレイの馴染ませ', subtitle: 'ぼかしと明度で文字の視認性を確保' },
+            { icon: 'inbox', title: '受信トレイ', subtitle: '未確認のメッセージ 3 件' },
+            { icon: 'star', title: 'お気に入り', subtitle: 'よく参照するプロジェクト' },
+            { icon: 'archive', title: 'アーカイブ', subtitle: '完了済みの記録一覧' },
           ],
         },
       };
@@ -276,7 +276,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'スナックバー',
         props: {
-          message: 'デザインルールが保存されました',
+          message: '変更内容を保存しました',
           actionLabel: '元に戻す',
         },
       };
@@ -286,15 +286,15 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
         props: {
           label: 'メールアドレス',
           placeholder: 'name@example.com',
-          helper: 'アップデート情報をお届けします',
+          helper: '最新のアップデート情報をお届けします',
         },
       };
     case 'm3-switch':
       return {
         label: 'スイッチ項目',
         props: {
-          title: '他ページにも背景模様を継承する',
-          subtitle: '生成するプロンプトにデザイン展開ルールを含めます',
+          title: 'ダイジェスト通知を受け取る',
+          subtitle: '毎朝9時にその日の予定をまとめて通知します',
           checked: true,
         },
       };
@@ -302,7 +302,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'スライダー',
         props: {
-          label: '背景パターンの不透明度',
+          label: '表示ボリューム',
           value: 68,
         },
       };
@@ -310,7 +310,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'プログレスバー',
         props: {
-          label: 'デザイン完成度',
+          label: 'プロジェクト進捗',
           value: 74,
         },
       };
@@ -444,8 +444,8 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
             price: '¥0',
             unit: '/ ずっと',
             featured: false,
-            description: 'まずは1ページの世界観設計を試したい方に',
-            features: ['基本背景模様＆カラーパレット', '1ページ編集＆プレビュー', 'AI プロンプト出力'],
+            description: '個人利用や小規模なお試し導入にぴったりの無料枠',
+            features: ['基本ワークスペース 3件まで', 'メンバー 2名まで共有可能', '30日間の履歴保持'],
             ctaLabel: '無料で始める',
           },
         }),
@@ -477,8 +477,8 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
         createElement('web-faq'),
         createElement('web-faq', {
           props: {
-            question: '背景に入れた画像や模様はどうプロンプトに変換されますか？',
-            answer: '模様の種類・色・サイズ・不透明度や、画像の構図・ぼかし・オーバーレイ色まで構造化テキストとして書き出されます。',
+            question: 'チームメンバーの人数制限や途中変更はありますか？',
+            answer: '後から1名単位で増減でき、日割り計算で自動調整されます。',
             open: false,
           },
         }),
@@ -528,8 +528,8 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
         createElement('web-eyebrow-heading', {
           props: {
             eyebrow: 'GET STARTED',
-            heading: 'この世界観のまま、プロダクトを立ち上げよう。',
-            subheading: '右側のプロンプトをコピーして AI コーディングツールに貼り付けるだけです。',
+            heading: 'チームの毎日の流れを、もっと軽やかに。',
+            subheading: 'アカウント登録後、すぐに最初のプロジェクトを作成してメンバーを招待できます。',
             level: 'h2',
           },
           style: { textAlign: 'center' },

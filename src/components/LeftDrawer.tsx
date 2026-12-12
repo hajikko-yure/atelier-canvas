@@ -643,7 +643,7 @@ export const LeftDrawer: React.FC<LeftDrawerProps> = ({
             {activeTab === 'ai' && (
               <div className="space-y-3">
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  手持ちの API キーを設定すると、「AI にたたき台を頼む」からレイアウトや配色案を生成できます。キーはこのブラウザの localStorage にのみ保存されます。
+                  手持ちの API キーを設定すると、「AI にたたき台を頼む」からレイアウトや配色案を生成できます。キーはこのブラウザ内にのみ保存され、設定した接続先へ直接送信されます。
                 </p>
 
                 <div>

@@ -21,8 +21,8 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
       const palette = COLOR_PALETTES[0];
       return {
         id: nextId('proj'),
-        title: 'Atelier — プロダクト基準ページ',
-        siteConcept: '直感的な操作感と人間の手触りを両立した、M3 Expressive ベースのモダン SaaS / Web サービス基準ページ',
+        title: 'Kaze Studio — ワークスペース紹介ページ',
+        siteConcept: 'チームの設計・企画・資産をひとつの穏やかな空間にまとめる、次世代ワークスペースのサービス紹介ページ',
         theme: {
           stylePreset: 'm3-expressive',
           paletteId: palette.id,
@@ -36,7 +36,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
         },
         pageBackground: createDefaultPageBackground(palette),
         includeMultiPageRule: true,
-        customNotes: 'ボタンの角丸・カードの余白リズム・背景のドット模様の空気感を維持し、過剰な光彩や汎用的な紫グラデーション乱用は避ける。',
+        customNotes: 'ボタンの角丸・カードの余白リズム・背景のドット模様の空気感を維持し、装飾を過剰に増やさないこと。',
         updatedAt: new Date().toISOString(),
         sections: [
           {
@@ -58,7 +58,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
                 props: {
                   title: 'Kaze Studio',
                   links: ['コンセプト', '機能', '料金', '導入事例'],
-                  actionLabel: '使ってみる',
+                  actionLabel: '無料で始める',
                   showMenuIcon: true,
                 },
               }),
@@ -90,9 +90,9 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             elements: [
               createElement('web-eyebrow-heading', {
                 props: {
-                  eyebrow: 'DESIGN SYSTEM & CRAFT',
-                  heading: 'AI任せではない、自分の輪郭があるサイトを。',
-                  subheading: '背景の模様や画像の抜け感、M3 Expressive の心地よい操作部品を1ページに組み上げて、そのまま複数ページ展開の基準書にします。',
+                  eyebrow: 'COLLABORATIVE WORKSPACE',
+                  heading: '散らばる思考と進行を、ひとつの静かな場所へ。',
+                  subheading: '企画メモ、進行表、参考資料までを軽やかに束ねて、チーム全員が迷わず前へ進めるワークスペースです。',
                   level: 'h1',
                 },
               }),
@@ -101,7 +101,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
                   src: BUILTIN_ART_PRESETS[0].dataUrl,
                   sourceName: BUILTIN_ART_PRESETS[0].name,
                   roleDescription: BUILTIN_ART_PRESETS[0].roleDescription,
-                  caption: 'プロダクトの世界観を象徴するメインビジュアル',
+                  caption: 'プロジェクトの流れを俯瞰できる空間イメージ',
                   aspect: '16/10',
                   fit: 'cover',
                 },
@@ -109,15 +109,15 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
               }),
               createElement('m3-button-group', {
                 props: {
-                  primaryText: '基準デザインを作る',
-                  primaryIcon: 'auto_awesome',
-                  secondaryText: '実例を見る',
+                  primaryText: 'アカウントを作成',
+                  primaryIcon: 'arrow_forward',
+                  secondaryText: 'デモを見る',
                   secondaryIcon: 'play_circle',
                 },
               }),
               createElement('m3-chip-group', {
                 props: {
-                  chips: ['背景模様 12種', '画像オーバーレイ', 'M3E コンポーネント', '静的サイト設計'],
+                  chips: ['リアルタイム同期', 'オフライン編集', '権限管理', '外部連携'],
                   selectedIndex: 0,
                 },
               }),
@@ -140,30 +140,30 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             elements: [
               createElement('web-eyebrow-heading', {
                 props: {
-                  eyebrow: 'WHY THIS CANVAS',
-                  heading: '直感で置いた質感が、そのまま設計言語になる。',
-                  subheading: '見た目と仕様が1対1で同期するため、AI との認識ズレが起きません。',
+                  eyebrow: 'WHY KAZE STUDIO',
+                  heading: '開いた瞬間から、今日の優先事項が見えてくる。',
+                  subheading: '余計な通知や複雑な階層を減らし、必要な情報だけに集中できる構成です。',
                   level: 'h2',
                 },
                 style: { colSpan: 3 },
               }),
               createElement('web-bento-card', {
                 props: {
-                  icon: 'texture',
-                  badge: '01 / TEXTURE',
-                  title: '背景に模様と写真を重ねる',
-                  body: 'ドット・方眼・等高線・和紙粒子などのSVG模様と、ぼかし付き背景画像をセクションごとに自由にレイヤー構成できます。',
-                  ctaText: '背景を試す',
+                  icon: 'layers',
+                  badge: '01 / WORKFLOW',
+                  title: '議論とタスクを同じ画面に並べる',
+                  body: '仕様メモの横にそのまま進行ステータスを置けるため、ツールを行き来しながら文脈を見失うことがありません。',
+                  ctaText: '機能を見る',
                 },
                 style: { colSpan: 2 },
               }),
               createElement('m3-card', {
                 props: {
                   variant: 'tonal',
-                  eyebrow: '02 / M3 EXPRESSIVE',
-                  title: '標準で美しい操作部品',
-                  body: '連結ボタングループ、ピル型チップ、リスト項目などM3Eの完成されたコンポーネントをそのまま配置。',
-                  actionText: '部品一覧',
+                  eyebrow: '02 / FOCUS MODE',
+                  title: '必要なときだけ届く通知',
+                  body: '作業中の集中を妨げないよう、重要度に応じたまとめ通知と静かなバッジ表示を採用しています。',
+                  actionText: '詳しく見る',
                 },
               }),
               createElement('web-stat-row', {
@@ -209,18 +209,18 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             elements: [
               createElement('web-eyebrow-heading', {
                 props: {
-                  eyebrow: 'READY TO BUILD',
-                  heading: 'この1ページを基準に、サイト全体を展開する。',
-                  subheading: '右側のプロンプトパネルから、今組んだデザイン仕様をワンクリックでコピーできます。',
+                  eyebrow: 'GET STARTED',
+                  heading: 'まずは14日間の無料トライアルから。',
+                  subheading: 'クレジットカード登録なしで、チーム全員のワークスペースをすぐ立ち上げられます。',
                   level: 'h2',
                 },
                 style: { textAlign: 'center' },
               }),
               createElement('m3-button', {
                 props: {
-                  text: 'プロンプトをコピーして実装へ',
+                  text: '無料でワークスペースを作成',
                   variant: 'filled',
-                  icon: 'content_copy',
+                  icon: 'rocket_launch',
                 },
                 style: { textAlign: 'center' },
               }),
