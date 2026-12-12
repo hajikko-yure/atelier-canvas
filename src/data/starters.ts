@@ -8,21 +8,23 @@ export interface StarterTemplateMeta {
   name: string;
   tag: string;
   description: string;
+  previewColors: [string, string, string];
   build: () => ProjectDocument;
 }
 
 export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
   {
     id: 'starter-m3e-web',
-    name: 'M3E × 汎用プロダクト LP',
-    tag: 'おすすめ・バランス型',
-    description: 'ドット模様の軽やかな背景に、M3 Expressive の連結ボタンや Bento グリッドを融合した王道ランディングページ。',
+    name: 'ワークスペース紹介',
+    tag: 'バランス重視',
+    description: '落ち着いたフォレストグリーンの配色にドット模様、特徴カードと実績を組み合わせた定番ページ。',
+    previewColors: ['#FAFAF8', '#1B5E4A', '#D8EFE5'],
     build: () => {
       const palette = COLOR_PALETTES[0];
       return {
         id: nextId('proj'),
-        title: 'Kaze Studio — ワークスペース紹介ページ',
-        siteConcept: 'チームの設計・企画・資産をひとつの穏やかな空間にまとめる、次世代ワークスペースのサービス紹介ページ',
+        title: 'Nagi Works — サービス紹介ページ',
+        siteConcept: 'チームの企画・メモ・進行をひとつの穏やかな画面にまとめる、クラウドワークスペースの紹介ページ',
         theme: {
           stylePreset: 'm3-expressive',
           paletteId: palette.id,
@@ -36,7 +38,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
         },
         pageBackground: createDefaultPageBackground(palette),
         includeMultiPageRule: true,
-        customNotes: 'ボタンの角丸・カードの余白リズム・背景のドット模様の空気感を維持し、装飾を過剰に増やさないこと。',
+        customNotes: 'ボタンの丸み・カードの余白リズム・背景のドット模様の落ち着いた空気感を保ち、装飾を増やしすぎない。',
         updatedAt: new Date().toISOString(),
         sections: [
           {
@@ -49,14 +51,14 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 28,
             gap: 12,
             surfaceStyle: 'transparent',
-            cardRadius: 20,
+            cardRadius: 16,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
             elements: [
               createElement('m3-top-app-bar', {
                 props: {
-                  title: 'Kaze Studio',
+                  title: 'Nagi Works',
                   links: ['コンセプト', '機能', '料金', '導入事例'],
                   actionLabel: '無料で始める',
                   showMenuIcon: true,
@@ -66,20 +68,20 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           },
           {
             id: nextId('sec'),
-            name: 'ヒーロー（オーロラ背景＋ビジュアル）',
-            roleNote: '世界観と価値を一目で伝えるファーストビュー',
+            name: 'メインビジュアル',
+            roleNote: '価値を一目で伝えるファーストビュー',
             layout: 'split-left',
             contentWidth: 'wide',
             paddingY: 56,
             paddingX: 36,
             gap: 32,
             surfaceStyle: 'transparent',
-            cardRadius: 28,
+            cardRadius: 24,
             background: {
               ...createTransparentBackground(palette),
               baseType: 'mesh',
               solidColor: palette.surface,
-              meshColors: ['#EADDFF', '#DDF3F5', '#FCE7F3'],
+              meshColors: ['#E7F2EC', '#E3EFF2', '#F3F1E8'],
               pattern: 'grid',
               patternColor: palette.primary,
               patternOpacity: 0.06,
@@ -105,7 +107,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
                   aspect: '16/10',
                   fit: 'cover',
                 },
-                style: { radius: 28, shadow: 'expressive' },
+                style: { radius: 24, shadow: 'expressive' },
               }),
               createElement('m3-button-group', {
                 props: {
@@ -125,22 +127,22 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           },
           {
             id: nextId('sec'),
-            name: '特徴 Bento グリッド',
-            roleNote: '価値の3本柱と定量実績の整理',
+            name: '特徴紹介',
+            roleNote: '価値の整理と導入実績',
             layout: 'bento',
             contentWidth: 'wide',
             paddingY: 52,
             paddingX: 36,
             gap: 20,
             surfaceStyle: 'card',
-            cardRadius: 24,
+            cardRadius: 20,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
             elements: [
               createElement('web-eyebrow-heading', {
                 props: {
-                  eyebrow: 'WHY KAZE STUDIO',
+                  eyebrow: 'WHY NAGI WORKS',
                   heading: '開いた瞬間から、今日の優先事項が見えてくる。',
                   subheading: '余計な通知や複雑な階層を減らし、必要な情報だけに集中できる構成です。',
                   level: 'h2',
@@ -173,7 +175,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           },
           {
             id: nextId('sec'),
-            name: '画像背景 CTA セクション',
+            name: '無料トライアル案内',
             roleNote: '行動喚起セクション',
             layout: 'stack',
             contentWidth: 'medium',
@@ -181,14 +183,14 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 36,
             gap: 20,
             surfaceStyle: 'glass',
-            cardRadius: 28,
+            cardRadius: 24,
             background: {
               ...createTransparentBackground(palette),
               baseType: 'solid',
               solidColor: palette.primaryContainer,
               pattern: 'topography',
               patternColor: palette.primary,
-              patternOpacity: 0.14,
+              patternOpacity: 0.12,
               patternScale: 34,
               image: {
                 src: BUILTIN_ART_PRESETS[5].dataUrl,
@@ -196,7 +198,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
                 roleDescription: BUILTIN_ART_PRESETS[5].roleDescription,
                 fit: 'cover',
                 position: 'center',
-                opacity: 0.6,
+                opacity: 0.65,
                 blur: 3,
                 brightness: 1.02,
                 overlayColor: palette.surface,
@@ -236,7 +238,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 32,
             gap: 12,
             surfaceStyle: 'tonal',
-            cardRadius: 20,
+            cardRadius: 16,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
@@ -248,15 +250,16 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
   },
   {
     id: 'starter-photo-glass',
-    name: '背景画像 × グラスモーフィズム',
-    tag: 'ビジュアル・ポートフォリオ',
-    description: '全面の背景画像＋ぼかしオーバーレイ＋等高線模様を活かした、デザインスタジオ／クリエイター向けページ。',
+    name: 'デザイン事務所',
+    tag: '写真・透明感',
+    description: '全面の背景画像にすりガラスカードと等高線模様を重ねた、スタジオ／制作会社向けページ。',
+    previewColors: ['#EEF4FF', '#1E5EFF', '#DCE6FF'],
     build: () => {
       const palette = COLOR_PALETTES[1];
       return {
         id: nextId('proj'),
-        title: 'Sora Design Atelier — ポートフォリオ',
-        siteConcept: '透明感のあるすりガラスカードと背景ビジュアルが響き合うクリエイティブスタジオの基準ページ',
+        title: 'Sora Design Studio — ポートフォリオ',
+        siteConcept: '透明感のあるすりガラスカードと柔らかな光の背景が調和するデザインスタジオのWebサイト',
         theme: {
           stylePreset: 'glass-aurora',
           paletteId: palette.id,
@@ -283,19 +286,19 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           image: {
             src: BUILTIN_ART_PRESETS[5].dataUrl,
             sourceName: BUILTIN_ART_PRESETS[5].name,
-            roleDescription: 'ページ全体を包む柔らかな光のフロストスフィア背景',
+            roleDescription: BUILTIN_ART_PRESETS[5].roleDescription,
             fit: 'cover',
             position: 'center',
-            opacity: 0.72,
+            opacity: 0.78,
             blur: 8,
-            brightness: 1.04,
+            brightness: 1.03,
             overlayColor: '#FFFFFF',
             overlayOpacity: 0.25,
             attachment: 'fixed',
           },
         },
         includeMultiPageRule: true,
-        customNotes: 'すりガラス（backdrop-filter: blur）の半透明カードと背景画像の透過のバランスを他ページでも統一する。',
+        customNotes: 'すりガラスの半透明カードと背景画像の透過のバランスを他ページでも統一する。',
         updatedAt: new Date().toISOString(),
         sections: [
           {
@@ -308,13 +311,13 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 28,
             gap: 12,
             surfaceStyle: 'glass',
-            cardRadius: 24,
+            cardRadius: 20,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
             elements: [
               createElement('m3-top-app-bar', {
-                props: { title: 'SORA ATELIER', links: ['Works', 'Process', 'About'], actionLabel: '相談する', showMenuIcon: false },
+                props: { title: 'SORA STUDIO', links: ['Works', 'Process', 'About'], actionLabel: '相談する', showMenuIcon: false },
               }),
             ],
           },
@@ -328,7 +331,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 36,
             gap: 24,
             surfaceStyle: 'glass',
-            cardRadius: 32,
+            cardRadius: 28,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
@@ -363,7 +366,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 32,
             gap: 20,
             surfaceStyle: 'glass',
-            cardRadius: 24,
+            cardRadius: 20,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
@@ -391,18 +394,34 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           {
             id: nextId('sec'),
             name: 'クライアントの声',
-            roleNote: '推薦コメント',
+            roleNote: '推薦コメントとフッター',
             layout: 'stack',
             contentWidth: 'medium',
             paddingY: 36,
             paddingX: 32,
             gap: 16,
             surfaceStyle: 'glass',
-            cardRadius: 24,
+            cardRadius: 20,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
-            elements: [createElement('web-quote'), createElement('web-footer')],
+            elements: [
+              createElement('web-quote', {
+                props: {
+                  quote: 'プロダクトの強みを余計な装飾なしで伝えてくれる構成になり、公開初週から問い合わせが2倍以上に増えました。',
+                  author: '水野 陽子',
+                  role: 'プロダクトデザイナー',
+                },
+              }),
+              createElement('web-footer', {
+                props: {
+                  brand: 'Sora Design Studio',
+                  tagline: '静かで輪郭のあるデジタル体験を。',
+                  links: ['Works', 'Process', 'Journal', 'Contact'],
+                  copyright: '© 2026 Sora Design Studio',
+                },
+              }),
+            ],
           },
         ],
       };
@@ -410,14 +429,15 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
   },
   {
     id: 'starter-editorial',
-    name: 'エディトリアル・和紙と明朝',
-    tag: 'メディア・ブランド向け',
-    description: '生成り背景に紙の粒子ノイズ模様、しっぽり明朝と細い罫線で魅せる洗練された読み物系デザイン。',
+    name: '読み物・ブランド',
+    tag: '雑誌・明朝',
+    description: '生成り背景に紙の質感、明朝体と細い罫線で魅せる上品なメディア／ブランドサイト。',
+    previewColors: ['#F9F5EE', '#B84A39', '#FBE1DB'],
     build: () => {
       const palette = COLOR_PALETTES[3];
       return {
         id: nextId('proj'),
-        title: '四季の記録 — エディトリアル基準',
+        title: '四季の記録 — 季刊・手仕事',
         siteConcept: '印刷物の静謐なリズムと現代的なグリッドが調和する編集メディア・ブランドサイト',
         theme: {
           stylePreset: 'minimal-editorial',
@@ -471,7 +491,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           {
             id: nextId('sec'),
             name: '巻頭特集',
-            roleNote: '編集リードとキーアート',
+            roleNote: '編集リードとキービジュアル',
             layout: 'split-left',
             contentWidth: 'wide',
             paddingY: 52,
@@ -551,7 +571,16 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
-            elements: [createElement('web-footer', { props: { brand: '季刊・手仕事', tagline: '暮らしと造形の記録。', links: ['特集一覧', '編集方針', 'バックナンバー', 'お問い合わせ'], copyright: '© 2026 Teshigoto Press' } })],
+            elements: [
+              createElement('web-footer', {
+                props: {
+                  brand: '季刊・手仕事',
+                  tagline: '暮らしと造形の記録。',
+                  links: ['特集一覧', '編集方針', 'バックナンバー', 'お問い合わせ'],
+                  copyright: '© 2026 Teshigoto Press',
+                },
+              }),
+            ],
           },
         ],
       };
@@ -559,15 +588,16 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
   },
   {
     id: 'starter-dark-tech',
-    name: 'ナイトプリズム・テック',
-    tag: 'ダーク・AI/開発者向け',
-    description: '深宇宙ダーク基調に方眼グリッド＋ナイトプリズム画像、Bento 数値と入力 UI を備えた開発ツール向けページ。',
+    name: '開発ツール（ダーク）',
+    tag: 'ダークテーマ',
+    description: '深い紺の背景に方眼模様と精密なグリッドビジュアルを備えた、開発者向けプロダクトページ。',
+    previewColors: ['#090E1A', '#38BDF8', '#164E63'],
     build: () => {
       const palette = COLOR_PALETTES[6];
       return {
         id: nextId('proj'),
-        title: 'VectorCore — デベロッパープラットフォーム',
-        siteConcept: '高密度な情報設計と鋭いシアン光沢が映えるダークテーマの開発者向け基準ページ',
+        title: 'VectorCore — 開発者向け基盤',
+        siteConcept: '高密度な情報整理とシャープな境界線が映えるダークテーマの開発者向けサービスページ',
         theme: {
           stylePreset: 'bento-tech',
           paletteId: palette.id,
@@ -619,7 +649,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           },
           {
             id: nextId('sec'),
-            name: 'ヒーロー（ナイトプリズム背景）',
+            name: 'メインビジュアル',
             roleNote: 'ファーストビュー',
             layout: 'stack',
             contentWidth: 'wide',
@@ -627,14 +657,14 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 36,
             gap: 24,
             surfaceStyle: 'bordered',
-            cardRadius: 20,
+            cardRadius: 18,
             background: {
               ...createTransparentBackground(palette),
               baseType: 'solid',
               solidColor: '#0B1120',
               pattern: 'cross',
               patternColor: '#38BDF8',
-              patternOpacity: 0.14,
+              patternOpacity: 0.12,
               patternScale: 30,
               image: {
                 src: BUILTIN_ART_PRESETS[2].dataUrl,
@@ -646,7 +676,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
                 blur: 0,
                 brightness: 1,
                 overlayColor: '#090E1A',
-                overlayOpacity: 0.28,
+                overlayOpacity: 0.25,
                 attachment: 'scroll',
               },
             },
@@ -668,7 +698,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
                 props: {
                   items: [
                     { value: '14ms', label: 'P95 レイテンシ' },
-                    { value: '99.99%', label: '稼働率 SLA' },
+                    { value: '99.99%', label: '稼働実績 SLA' },
                     { value: '38地域', label: 'エッジ拠点' },
                   ],
                 },
@@ -734,15 +764,16 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
   },
   {
     id: 'starter-m3e-app',
-    name: 'M3E アプリ＋紹介ハイブリッド',
-    tag: 'モバイルUI & Web統合',
-    description: 'M3E Canvas の強みであるスマホ UI フレームを中央に据えつつ、周囲を Web 紹介セクションで囲むハイブリッド構成。',
+    name: 'アプリ紹介（スマホ枠）',
+    tag: 'モバイル連携',
+    description: '実機スマホ枠を中央に置き、周囲をWeb紹介セクションで囲んだアプリ紹介ページ。',
+    previewColors: ['#F6FAF7', '#2E6B4E', '#D4EEDF'],
     build: () => {
-      const palette = COLOR_PALETTES[2];
+      const palette = COLOR_PALETTES[4];
       return {
         id: nextId('proj'),
         title: 'Midori Habit — アプリ紹介ページ',
-        siteConcept: 'スマホアプリの実機UIイメージと紹介Webセクションをシームレスに見せるプロダクト紹介ページ',
+        siteConcept: 'スマホアプリの実機操作イメージと紹介Webセクションをひとつに見せるプロダクト紹介ページ',
         theme: {
           stylePreset: 'warm-craft',
           paletteId: palette.id,
@@ -769,7 +800,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           image: null,
         },
         includeMultiPageRule: true,
-        customNotes: 'セージグリーンの穏やかなトーンと M3 Expressive のピル型パーツを基調に統一する。',
+        customNotes: 'セージグリーンの穏やかなトーンと丸みのある操作パーツを基調に統一する。',
         updatedAt: new Date().toISOString(),
         sections: [
           {
@@ -782,7 +813,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 28,
             gap: 12,
             surfaceStyle: 'transparent',
-            cardRadius: 20,
+            cardRadius: 16,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
@@ -802,7 +833,7 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
             paddingX: 28,
             gap: 18,
             surfaceStyle: 'transparent',
-            cardRadius: 24,
+            cardRadius: 20,
             background: createTransparentBackground(palette),
             dividerTop: 'none',
             dividerBottom: 'none',
@@ -824,15 +855,15 @@ export const STARTER_TEMPLATES: StarterTemplateMeta[] = [
           },
           {
             id: nextId('sec'),
-            name: 'スマホアプリUI モック',
-            roleNote: 'M3E アプリ画面の実体見本',
+            name: 'スマホアプリ見本',
+            roleNote: 'アプリ画面の実体見本',
             layout: 'mobile-frame',
             contentWidth: 'narrow',
             paddingY: 32,
             paddingX: 24,
             gap: 14,
             surfaceStyle: 'card',
-            cardRadius: 36,
+            cardRadius: 32,
             background: {
               ...createTransparentBackground(palette),
               baseType: 'gradient',

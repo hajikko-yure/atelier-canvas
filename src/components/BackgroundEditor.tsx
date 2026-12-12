@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { BUILTIN_ART_PRESETS, PATTERN_CATALOG, buildPatternDataUrl } from '../data/patterns';
 import type { BackgroundConfig, BackgroundImageConfig, PatternKind } from '../types/studio';
@@ -9,12 +9,55 @@ interface BackgroundEditorProps {
   onChange: (next: BackgroundConfig) => void;
 }
 
+function safeColorHex(raw: string, fallback = '#18181B'): string {
+  return /^#[0-9A-Fa-f]{6}$/.test(raw) ? raw : fallback;
+}
+
 export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
   value,
   allowTransparent = false,
   onChange,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const currentExternalUrl =
+    value.image && !value.image.src.startsWith('data:') ? value.image.src : '';
+  const [urlDraft, setUrlDraft] = useState(currentExternalUrl);
+
+  useEffect(() => {
+    setUrlDraft(currentExternalUrl);
+  }, [currentExternalUrl]);
+
+  const applyExternalUrl = () => {
+    const url = urlDraft.trim();
+    if (!url) {
+      if (currentExternalUrl) {
+        patch({ image: null });
+      }
+      return;
+    }
+    if (value.image) {
+      patchImage({
+        src: url,
+        sourceName: url.split('/').pop() || '外部URL画像',
+      });
+    } else {
+      patch({
+        image: {
+          src: url,
+          sourceName: url.split('/').pop() || '外部URL画像',
+          roleDescription: '背景用の指定画像',
+          fit: 'cover',
+          position: 'center',
+          opacity: 0.75,
+          blur: 0,
+          brightness: 1,
+          overlayColor: '#0F172A',
+          overlayOpacity: 0.25,
+          attachment: 'scroll',
+        },
+      });
+    }
+  };
 
   const patch = (partial: Partial<BackgroundConfig>) => {
     onChange({ ...value, ...partial });
@@ -89,7 +132,11 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
       {/* ベース塗り */}
       <div>
         <label className="studio-label">ベース背景</label>
-        <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl">
+        <div
+          className={`grid gap-1 bg-[#F3F3F1] p-1 rounded-xl ${
+            allowTransparent ? 'grid-cols-4' : 'grid-cols-3'
+          }`}
+        >
           {baseTypes.map((bt) => (
             <button
               key={bt.id}
@@ -97,8 +144,8 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
               onClick={() => patch({ baseType: bt.id })}
               className={`py-1.5 text-xs font-medium rounded-lg transition-colors ${
                 value.baseType === bt.id
-                  ? 'bg-white text-indigo-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-zinc-900 shadow-xs'
+                  : 'text-zinc-600 hover:text-zinc-900'
               }`}
             >
               {bt.label}
@@ -110,9 +157,9 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
           <div className="mt-2.5 flex items-center gap-2">
             <input
               type="color"
-              value={value.solidColor}
+              value={safeColorHex(value.solidColor, '#FAFAF8')}
               onChange={(e) => patch({ solidColor: e.target.value })}
-              className="w-8 h-8 rounded-lg border border-slate-200 cursor-pointer"
+              className="w-8 h-8 rounded-lg border border-[#E5E5E2] cursor-pointer shrink-0"
             />
             <input
               type="text"
@@ -129,9 +176,9 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
               <div className="flex items-center gap-1.5">
                 <input
                   type="color"
-                  value={value.gradientStart}
+                  value={safeColorHex(value.gradientStart, '#FAFAF8')}
                   onChange={(e) => patch({ gradientStart: e.target.value })}
-                  className="w-7 h-7 rounded border border-slate-200 cursor-pointer shrink-0"
+                  className="w-7 h-7 rounded border border-[#E5E5E2] cursor-pointer shrink-0"
                 />
                 <input
                   type="text"
@@ -143,9 +190,9 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
               <div className="flex items-center gap-1.5">
                 <input
                   type="color"
-                  value={value.gradientEnd}
+                  value={safeColorHex(value.gradientEnd, '#D8EFE5')}
                   onChange={(e) => patch({ gradientEnd: e.target.value })}
-                  className="w-7 h-7 rounded border border-slate-200 cursor-pointer shrink-0"
+                  className="w-7 h-7 rounded border border-[#E5E5E2] cursor-pointer shrink-0"
                 />
                 <input
                   type="text"
@@ -156,7 +203,7 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
               </div>
             </div>
             <div>
-              <div className="flex justify-between text-[11px] text-slate-500 mb-1">
+              <div className="flex justify-between text-[11px] text-zinc-500 mb-1">
                 <span>角度</span>
                 <span>{value.gradientAngle}°</span>
               </div>
@@ -166,7 +213,7 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                 max={360}
                 value={value.gradientAngle}
                 onChange={(e) => patch({ gradientAngle: Number(e.target.value) })}
-                className="w-full accent-indigo-600"
+                className="w-full accent-zinc-900"
               />
             </div>
           </div>
@@ -174,28 +221,28 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
 
         {value.baseType === 'mesh' && (
           <div className="mt-2.5 space-y-2">
-            <div className="text-[11px] text-slate-500">ベース色 + 3つの発光スポット色</div>
+            <div className="text-[11px] text-zinc-500">ベース色と 3 つの光彩カラー</div>
             <div className="grid grid-cols-4 gap-2">
-              <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500">
+              <label className="flex flex-col items-center gap-1 text-[10px] text-zinc-500">
                 <input
                   type="color"
-                  value={value.solidColor}
+                  value={safeColorHex(value.solidColor, '#FAFAF8')}
                   onChange={(e) => patch({ solidColor: e.target.value })}
-                  className="w-8 h-8 rounded-lg border border-slate-200 cursor-pointer"
+                  className="w-8 h-8 rounded-lg border border-[#E5E5E2] cursor-pointer"
                 />
                 ベース
               </label>
               {value.meshColors.map((mc, idx) => (
-                <label key={idx} className="flex flex-col items-center gap-1 text-[10px] text-slate-500">
+                <label key={idx} className="flex flex-col items-center gap-1 text-[10px] text-zinc-500">
                   <input
                     type="color"
-                    value={mc}
+                    value={safeColorHex(mc, '#D8EFE5')}
                     onChange={(e) => {
                       const next = [...value.meshColors] as [string, string, string];
                       next[idx] = e.target.value;
                       patch({ meshColors: next });
                     }}
-                    className="w-8 h-8 rounded-lg border border-slate-200 cursor-pointer"
+                    className="w-8 h-8 rounded-lg border border-[#E5E5E2] cursor-pointer"
                   />
                   光 {idx + 1}
                 </label>
@@ -206,23 +253,23 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
       </div>
 
       {/* 背景模様（SVGパターン） */}
-      <div className="pt-2 border-t border-slate-200">
+      <div className="pt-2 border-t border-[#E5E5E2]">
         <div className="flex items-center justify-between mb-2">
-          <label className="studio-label mb-0">背景の模様（パターン）</label>
+          <label className="studio-label mb-0">背景の模様</label>
           {value.pattern !== 'none' && (
             <button
               type="button"
               onClick={() => patch({ pattern: 'none' })}
-              className="text-[11px] text-slate-500 hover:text-rose-600"
+              className="text-[11px] text-zinc-500 hover:text-rose-600"
             >
               クリア
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="grid grid-cols-3 gap-1.5">
           {PATTERN_CATALOG.map((pat) => {
-            const previewUrl = buildPatternDataUrl(pat.id as PatternKind, '#4F46E5', 0.35, 18, 0);
+            const previewUrl = buildPatternDataUrl(pat.id as PatternKind, '#334155', 0.36, 18, 0);
             const active = value.pattern === pat.id;
             return (
               <button
@@ -232,49 +279,52 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                 onClick={() => patch({ pattern: pat.id })}
                 className={`flex flex-col items-center gap-1 p-1.5 rounded-xl border text-center transition-all ${
                   active
-                    ? 'border-indigo-600 bg-indigo-50/70 text-indigo-800'
-                    : 'border-slate-200 bg-white hover:border-slate-300 text-slate-600'
+                    ? 'border-zinc-900 bg-zinc-100 text-zinc-900 font-semibold'
+                    : 'border-[#E5E5E2] bg-white hover:border-zinc-400 text-zinc-600'
                 }`}
               >
                 <div
-                  className="w-full h-7 rounded-md border border-slate-200/80 bg-slate-50"
+                  className="w-full h-7 rounded-md border border-[#E5E5E2] bg-[#F8F8F7]"
                   style={
                     previewUrl
                       ? {
                           backgroundImage: `url("${previewUrl}")`,
                           backgroundRepeat: 'repeat',
-                          backgroundSize: pat.id === 'topography' || pat.id === 'noise' ? '36px 36px' : '18px 18px',
+                          backgroundSize:
+                            pat.id === 'topography' || pat.id === 'noise' ? '36px 36px' : '18px 18px',
                         }
                       : undefined
                   }
                 />
-                <span className="text-[10px] leading-tight truncate w-full">{pat.name}</span>
+                <span className="text-[11px] leading-tight whitespace-nowrap">{pat.name}</span>
               </button>
             );
           })}
         </div>
 
         {value.pattern !== 'none' && (
-          <div className="mt-3 space-y-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] text-slate-600 w-14 shrink-0">模様の色</span>
-              <input
-                type="color"
-                value={value.patternColor}
-                onChange={(e) => patch({ patternColor: e.target.value })}
-                className="w-7 h-7 rounded border border-slate-200 cursor-pointer shrink-0"
-              />
-              <input
-                type="text"
-                value={value.patternColor}
-                onChange={(e) => patch({ patternColor: e.target.value })}
-                className="studio-input font-mono text-xs"
-              />
-            </div>
+          <div className="mt-3 space-y-2.5 bg-[#F8F8F7] p-2.5 rounded-xl border border-[#E5E5E2]">
+            {value.pattern !== 'noise' && (
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] text-zinc-600 w-14 shrink-0">模様の色</span>
+                <input
+                  type="color"
+                  value={safeColorHex(value.patternColor, '#1B5E4A')}
+                  onChange={(e) => patch({ patternColor: e.target.value })}
+                  className="w-7 h-7 rounded border border-[#E5E5E2] cursor-pointer shrink-0"
+                />
+                <input
+                  type="text"
+                  value={value.patternColor}
+                  onChange={(e) => patch({ patternColor: e.target.value })}
+                  className="studio-input font-mono text-xs"
+                />
+              </div>
+            )}
 
             <div>
-              <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
-                <span>濃さ（不透明度）</span>
+              <div className="flex justify-between text-[11px] text-zinc-600 mb-0.5">
+                <span>濃さ</span>
                 <span>{Math.round(value.patternOpacity * 100)}%</span>
               </div>
               <input
@@ -283,13 +333,13 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                 max={60}
                 value={Math.round(value.patternOpacity * 100)}
                 onChange={(e) => patch({ patternOpacity: Number(e.target.value) / 100 })}
-                className="w-full accent-indigo-600"
+                className="w-full accent-zinc-900"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
-                <span>模様サイズ</span>
+              <div className="flex justify-between text-[11px] text-zinc-600 mb-0.5">
+                <span>サイズ</span>
                 <span>{value.patternScale}px</span>
               </div>
               <input
@@ -298,12 +348,12 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                 max={80}
                 value={value.patternScale}
                 onChange={(e) => patch({ patternScale: Number(e.target.value) })}
-                className="w-full accent-indigo-600"
+                className="w-full accent-zinc-900"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
+              <div className="flex justify-between text-[11px] text-zinc-600 mb-0.5">
                 <span>角度</span>
                 <span>{value.patternRotation}°</span>
               </div>
@@ -314,7 +364,7 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                 step={15}
                 value={value.patternRotation}
                 onChange={(e) => patch({ patternRotation: Number(e.target.value) })}
-                className="w-full accent-indigo-600"
+                className="w-full accent-zinc-900"
               />
             </div>
           </div>
@@ -322,7 +372,7 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
       </div>
 
       {/* 背景画像 */}
-      <div className="pt-2 border-t border-slate-200">
+      <div className="pt-2 border-t border-[#E5E5E2]">
         <div className="flex items-center justify-between mb-2">
           <label className="studio-label mb-0">背景画像・アート</label>
           {value.image && (
@@ -349,68 +399,71 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border border-dashed border-indigo-300 bg-indigo-50/50 text-indigo-700 text-xs font-medium hover:bg-indigo-50 transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border border-dashed border-zinc-300 bg-[#F8F8F7] text-zinc-700 text-xs font-medium hover:border-zinc-500 hover:bg-zinc-100 transition-colors"
           >
             <ImagePlus className="w-3.5 h-3.5" />
-            画像ファイルをアップロード
+            画像を選ぶ（アップロード）
           </button>
         </div>
 
-        <div className="text-[11px] text-slate-500 mb-1.5">内蔵アートからすぐ適用</div>
+        <div className="text-[11px] text-zinc-500 mb-1.5">内蔵アートから適用</div>
         <div className="grid grid-cols-3 gap-1.5 mb-2.5">
           {BUILTIN_ART_PRESETS.map((art) => (
             <button
               key={art.id}
               type="button"
+              title={art.name}
               onClick={() => setPresetArt(art.id)}
               className={`group rounded-lg overflow-hidden border text-left transition-all ${
                 value.image?.sourceName === art.name
-                  ? 'border-indigo-600 ring-1 ring-indigo-500'
-                  : 'border-slate-200 hover:border-slate-300'
+                  ? 'border-zinc-900 ring-1 ring-zinc-900'
+                  : 'border-[#E5E5E2] hover:border-zinc-400'
               }`}
             >
               <div
                 className="h-9 w-full bg-cover bg-center"
                 style={{ backgroundImage: `url("${art.dataUrl}")` }}
               />
-              <div className="px-1.5 py-1 text-[10px] text-slate-700 truncate bg-white">
+              <div className="px-1.5 py-1 text-[10px] text-zinc-700 truncate bg-white">
                 {art.name}
               </div>
             </button>
           ))}
         </div>
 
-        {!value.image ? (
-          <div>
+        <div className="mb-2.5">
+          <label className="text-[11px] text-zinc-600 block mb-1">画像 URL（外部指定）</label>
+          <div className="flex items-center gap-1.5">
             <input
               type="url"
-              placeholder="または画像 URL (https://...) を貼り付け"
-              onBlur={(e) => {
-                const url = e.target.value.trim();
-                if (!url) return;
-                patch({
-                  image: {
-                    src: url,
-                    sourceName: url.split('/').pop() || '外部URL画像',
-                    roleDescription: '背景用の指定画像',
-                    fit: 'cover',
-                    position: 'center',
-                    opacity: 0.75,
-                    blur: 0,
-                    brightness: 1,
-                    overlayColor: '#0F172A',
-                    overlayOpacity: 0.25,
-                    attachment: 'scroll',
-                  },
-                });
+              aria-label="背景画像 URL"
+              value={urlDraft}
+              placeholder="https://..."
+              onChange={(e) => setUrlDraft(e.target.value)}
+              onBlur={applyExternalUrl}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  applyExternalUrl();
+                }
               }}
               className="studio-input text-xs"
             />
+            <button
+              type="button"
+              onClick={applyExternalUrl}
+              className="px-2.5 py-1.5 rounded-lg border border-[#E5E5E2] bg-white hover:border-zinc-900 text-[11px] font-medium text-zinc-700 shrink-0"
+            >
+              適用
+            </button>
           </div>
-        ) : (
-          <div className="space-y-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+        </div>
+
+        {value.image && (
+          <div className="space-y-2.5 bg-[#F8F8F7] p-2.5 rounded-xl border border-[#E5E5E2]">
             <div>
-              <label className="text-[11px] text-slate-600 block mb-0.5">画像ソース名（プロンプト出力用）</label>
+              <label className="text-[11px] text-zinc-600 block mb-0.5">画像の名前</label>
               <input
                 type="text"
                 value={value.image.sourceName}
@@ -419,7 +472,7 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
               />
             </div>
             <div>
-              <label className="text-[11px] text-slate-600 block mb-0.5">画像の構図・役割メモ（AIへの指示）</label>
+              <label className="text-[11px] text-zinc-600 block mb-0.5">画像の説明メモ</label>
               <input
                 type="text"
                 value={value.image.roleDescription}
@@ -430,32 +483,32 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[11px] text-slate-600 block mb-0.5">配置</label>
+                <label className="text-[11px] text-zinc-600 block mb-0.5">収まり方</label>
                 <select
                   value={value.image.fit}
                   onChange={(e) => patchImage({ fit: e.target.value as 'cover' | 'contain' })}
                   className="studio-input text-xs"
                 >
-                  <option value="cover">全面に広げる</option>
+                  <option value="cover">枠いっぱいに広げる</option>
                   <option value="contain">全体を収める</option>
                 </select>
               </div>
               <div>
-                <label className="text-[11px] text-slate-600 block mb-0.5">スクロール</label>
+                <label className="text-[11px] text-zinc-600 block mb-0.5">スクロール</label>
                 <select
                   value={value.image.attachment}
                   onChange={(e) => patchImage({ attachment: e.target.value as 'scroll' | 'fixed' })}
                   className="studio-input text-xs"
                 >
-                  <option value="scroll">通常追従</option>
-                  <option value="fixed">固定 (パララックス風)</option>
+                  <option value="scroll">画面と一緒に動く</option>
+                  <option value="fixed">背後に固定する</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
-                <span>画像不透明度</span>
+              <div className="flex justify-between text-[11px] text-zinc-600 mb-0.5">
+                <span>画像の濃さ</span>
                 <span>{Math.round(value.image.opacity * 100)}%</span>
               </div>
               <input
@@ -464,13 +517,13 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                 max={100}
                 value={Math.round(value.image.opacity * 100)}
                 onChange={(e) => patchImage({ opacity: Number(e.target.value) / 100 })}
-                className="w-full accent-indigo-600"
+                className="w-full accent-zinc-900"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
-                <span>ぼかし (Blur)</span>
+              <div className="flex justify-between text-[11px] text-zinc-600 mb-0.5">
+                <span>ぼかし</span>
                 <span>{value.image.blur}px</span>
               </div>
               <input
@@ -479,21 +532,21 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                 max={24}
                 value={value.image.blur}
                 onChange={(e) => patchImage({ blur: Number(e.target.value) })}
-                className="w-full accent-indigo-600"
+                className="w-full accent-zinc-900"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-[11px] text-slate-600 mb-0.5">
-                <span>オーバーレイ色・濃さ</span>
+              <div className="flex justify-between text-[11px] text-zinc-600 mb-0.5">
+                <span>色フィルター・濃さ</span>
                 <span>{Math.round(value.image.overlayOpacity * 100)}%</span>
               </div>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
-                  value={value.image.overlayColor}
+                  value={safeColorHex(value.image.overlayColor, '#0F172A')}
                   onChange={(e) => patchImage({ overlayColor: e.target.value })}
-                  className="w-7 h-7 rounded border border-slate-200 cursor-pointer shrink-0"
+                  className="w-7 h-7 rounded border border-[#E5E5E2] cursor-pointer shrink-0"
                 />
                 <input
                   type="range"
@@ -501,7 +554,7 @@ export const BackgroundEditor: React.FC<BackgroundEditorProps> = ({
                   max={85}
                   value={Math.round(value.image.overlayOpacity * 100)}
                   onChange={(e) => patchImage({ overlayOpacity: Number(e.target.value) / 100 })}
-                  className="w-full accent-indigo-600"
+                  className="w-full accent-zinc-900"
                 />
               </div>
             </div>

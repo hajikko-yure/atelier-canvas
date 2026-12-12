@@ -18,11 +18,12 @@ export function loadProjectFromStorage(): ProjectDocument {
   return STARTER_TEMPLATES[0].build();
 }
 
-export function saveProjectToStorage(doc: ProjectDocument): void {
+export function saveProjectToStorage(doc: ProjectDocument): boolean {
   try {
     localStorage.setItem(CURRENT_PROJECT_KEY, JSON.stringify(doc));
+    return true;
   } catch {
-    // localStorage quota exceeded when large image is used: store without embedded large data URLs? Keep silent fallback
+    return false;
   }
 }
 

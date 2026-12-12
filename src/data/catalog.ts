@@ -5,8 +5,8 @@ import type {
   SectionBlock,
   SectionLayout,
 } from '../types/studio';
-import { createTransparentBackground } from './themes';
 import { BUILTIN_ART_PRESETS } from './patterns';
+import { createTransparentBackground } from './themes';
 
 export interface ElementCatalogItem {
   kind: ElementKind;
@@ -17,45 +17,45 @@ export interface ElementCatalogItem {
 }
 
 export const ELEMENT_CATEGORY_LABELS: Record<ElementCatalogItem['category'], string> = {
-  'web-content': 'Web セクション要素',
-  'm3-action': 'M3E 操作・ボタン',
-  'm3-nav': 'M3E ナビ・コンテナ',
-  'm3-input': 'M3E 入力・進捗',
+  'web-content': '文章・ビジュアル',
+  'm3-action': 'ボタン・タグ',
+  'm3-nav': 'ナビ・カード',
+  'm3-input': '入力・設定',
 };
 
 export const ELEMENT_CATALOG: ElementCatalogItem[] = [
-  // Web 汎用要素
-  { kind: 'web-eyebrow-heading', name: '見出しブロック', category: 'web-content', icon: 'title', description: '小見出し・主見出し・リード文のセット' },
-  { kind: 'web-paragraph', name: '本文テキスト', category: 'web-content', icon: 'notes', description: '自由配置できる段落テキスト' },
-  { kind: 'web-image', name: '画像 / アート枠', category: 'web-content', icon: 'image', description: '写真アップロード・URL・抽象アート枠' },
-  { kind: 'web-bento-card', name: 'Bento カード', category: 'web-content', icon: 'dashboard', description: 'アイコン・見出し・説明の特徴カード' },
-  { kind: 'web-stat-row', name: '数値・KPI', category: 'web-content', icon: 'monitoring', description: '数字と単位を強調する実績グループ' },
-  { kind: 'web-pricing-card', name: '料金プラン', category: 'web-content', icon: 'payments', description: 'プラン名・価格・箇条書き・ボタン' },
-  { kind: 'web-quote', name: '引用・レビュー', category: 'web-content', icon: 'format_quote', description: '利用者の声や編集メッセージ' },
-  { kind: 'web-faq', name: 'FAQ / 折り畳み', category: 'web-content', icon: 'help_outline', description: '質問と回答のアコーディオン項目' },
-  { kind: 'web-footer', name: 'フッター', category: 'web-content', icon: 'dock_to_bottom', description: 'ブランド表記と複数リンク列' },
-  { kind: 'web-spacer', name: '区切り / 余白', category: 'web-content', icon: 'horizontal_rule', description: 'セクション内の余白や区切り線' },
+  // 文章・ビジュアル
+  { kind: 'web-eyebrow-heading', name: '見出し', category: 'web-content', icon: 'title', description: '小見出し・大きな見出し・説明文のセット' },
+  { kind: 'web-paragraph', name: '本文', category: 'web-content', icon: 'notes', description: '自由に追加できる段落テキスト' },
+  { kind: 'web-image', name: '写真・画像', category: 'web-content', icon: 'image', description: '画像アップロード・URL・アートビジュアル枠' },
+  { kind: 'web-bento-card', name: '特徴カード', category: 'web-content', icon: 'dashboard', description: 'アイコン・タイトル・説明の特徴カード' },
+  { kind: 'web-stat-row', name: '数字・実績', category: 'web-content', icon: 'monitoring', description: '数字と単位を並べて見せる実績ブロック' },
+  { kind: 'web-pricing-card', name: '料金プラン', category: 'web-content', icon: 'payments', description: 'プラン名・料金・機能一覧・ボタン' },
+  { kind: 'web-quote', name: '利用者の声', category: 'web-content', icon: 'format_quote', description: '導入企業の声やおすすめコメント' },
+  { kind: 'web-faq', name: 'よくある質問', category: 'web-content', icon: 'help_outline', description: '質問と回答のアコーディオン項目' },
+  { kind: 'web-footer', name: 'フッター', category: 'web-content', icon: 'dock_to_bottom', description: 'ページ最下部のロゴとリンク集' },
+  { kind: 'web-spacer', name: '区切り線', category: 'web-content', icon: 'horizontal_rule', description: 'セクション内の余白や区切り線' },
 
-  // M3E 操作
-  { kind: 'm3-button', name: 'M3 ボタン', category: 'm3-action', icon: 'smart_button', description: 'Filled / Tonal / Outlined / Text' },
-  { kind: 'm3-button-group', name: '連結ボタングループ', category: 'm3-action', icon: 'view_week', description: 'M3E 特有の連動ボタングループ' },
-  { kind: 'm3-fab', name: 'FAB', category: 'm3-action', icon: 'add_circle', description: '丸みあるフローティングアクション' },
-  { kind: 'm3-chip-group', name: 'チップ群', category: 'm3-action', icon: 'label', description: 'タグ・フィルター・選択チップ' },
+  // ボタン・タグ
+  { kind: 'm3-button', name: 'ボタン', category: 'm3-action', icon: 'smart_button', description: '塗りつぶし・やわらか塗り・枠線・文字のみ' },
+  { kind: 'm3-button-group', name: '2連ボタン', category: 'm3-action', icon: 'view_week', description: '主ボタンと副ボタンを横並びで配置' },
+  { kind: 'm3-fab', name: '丸ボタン', category: 'm3-action', icon: 'add_circle', description: '角丸のアクションボタン' },
+  { kind: 'm3-chip-group', name: 'タグ・チップ', category: 'm3-action', icon: 'label', description: 'カテゴリ選択や特徴タグの並び' },
 
-  // M3E ナビ・コンテナ
-  { kind: 'm3-top-app-bar', name: 'トップアプリバー', category: 'm3-nav', icon: 'toolbar', description: 'ロゴ・メニュー・CTA を備えた上部バー' },
-  { kind: 'm3-nav-bar', name: 'ボトムナビ', category: 'm3-nav', icon: 'bottom_navigation', description: 'ピル型アクティブ表示のナビバー' },
-  { kind: 'm3-search-bar', name: '検索バー', category: 'm3-nav', icon: 'search', description: 'ピル型の M3 検索バー' },
-  { kind: 'm3-tabs', name: 'タブ切り替え', category: 'm3-nav', icon: 'tab', description: 'アンダーライン／ピルタブ' },
-  { kind: 'm3-card', name: 'M3 カード', category: 'm3-nav', icon: 'web_asset', description: 'Elevated / Filled / Outlined カード' },
-  { kind: 'm3-list', name: 'M3 リスト', category: 'm3-nav', icon: 'list', description: '先頭アイコン＋2行テキスト＋末尾矢印' },
-  { kind: 'm3-snackbar', name: 'スナックバー', category: 'm3-nav', icon: 'call_to_action', description: '通知バナー／トースト表現' },
+  // ナビ・カード
+  { kind: 'm3-top-app-bar', name: 'ヘッダー', category: 'm3-nav', icon: 'toolbar', description: 'ロゴ・リンク・右ボタンのある上部バー' },
+  { kind: 'm3-nav-bar', name: '下部メニュー', category: 'm3-nav', icon: 'bottom_navigation', description: 'アイコン付きのスマホ下部メニュー' },
+  { kind: 'm3-search-bar', name: '検索窓', category: 'm3-nav', icon: 'search', description: '丸みのある検索バー' },
+  { kind: 'm3-tabs', name: 'タブ', category: 'm3-nav', icon: 'tab', description: '表示を切り替えるタブバー' },
+  { kind: 'm3-card', name: 'カード', category: 'm3-nav', icon: 'web_asset', description: 'シンプルな情報カード' },
+  { kind: 'm3-list', name: 'リスト', category: 'm3-nav', icon: 'list', description: 'アイコン・見出し・説明が並ぶリスト行' },
+  { kind: 'm3-snackbar', name: 'お知らせバー', category: 'm3-nav', icon: 'call_to_action', description: '一時通知や案内のメッセージバー' },
 
-  // M3E 入力・進捗
-  { kind: 'm3-input', name: 'テキスト入力', category: 'm3-input', icon: 'text_fields', description: 'フローティングラベル付き入力欄' },
-  { kind: 'm3-switch', name: 'スイッチ / チェック', category: 'm3-input', icon: 'toggle_on', description: 'M3 スイッチ付きの項目行' },
-  { kind: 'm3-slider', name: 'スライダー', category: 'm3-input', icon: 'tune', description: 'トラック＋つまみ付きスライダー' },
-  { kind: 'm3-progress', name: 'プログレスバー', category: 'm3-input', icon: 'linear_scale', description: '線形／インジケーターバー' },
+  // 入力・設定
+  { kind: 'm3-input', name: '入力欄', category: 'm3-input', icon: 'text_fields', description: 'ラベル付きのテキスト入力フォーム' },
+  { kind: 'm3-switch', name: 'スイッチ', category: 'm3-input', icon: 'toggle_on', description: 'ON / OFF 切り替え付きの設定行' },
+  { kind: 'm3-slider', name: 'スライダー', category: 'm3-input', icon: 'tune', description: '数値を調整するスライダー' },
+  { kind: 'm3-progress', name: '進捗バー', category: 'm3-input', icon: 'linear_scale', description: '達成率や進み具合を表すバー' },
 ];
 
 let uidCounter = 1;
@@ -79,7 +79,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
   switch (kind) {
     case 'web-eyebrow-heading':
       return {
-        label: '見出しブロック',
+        label: '見出し',
         props: {
           eyebrow: 'NEW RELEASE',
           heading: '毎日の仕事を、もっと心地よく整える。',
@@ -89,14 +89,14 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'web-paragraph':
       return {
-        label: '本文テキスト',
+        label: '本文',
         props: {
           text: 'プロジェクトの目的や進捗、共有メモをひとつの画面に整理し、チーム全員が同じ景色を見ながら動けるようにします。',
         },
       };
     case 'web-image':
       return {
-        label: '画像 / アート枠',
+        label: '写真・画像',
         props: {
           src: BUILTIN_ART_PRESETS[0].dataUrl,
           sourceName: BUILTIN_ART_PRESETS[0].name,
@@ -108,7 +108,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'web-bento-card':
       return {
-        label: 'Bento カード',
+        label: '特徴カード',
         props: {
           icon: 'layers',
           badge: '01',
@@ -119,7 +119,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'web-stat-row':
       return {
-        label: '数値・KPI',
+        label: '数字・実績',
         props: {
           items: [
             { value: '12,000+', label: '導入チーム数' },
@@ -143,7 +143,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'web-quote':
       return {
-        label: '引用・レビュー',
+        label: '利用者の声',
         props: {
           quote: '毎朝の朝会前にここを見るだけで、誰が何を進めているか自然に共有できるようになりました。',
           author: '高橋 栞',
@@ -152,7 +152,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'web-faq':
       return {
-        label: 'FAQ 項目',
+        label: 'よくある質問',
         props: {
           question: '無料プランから途中でアップグレードできますか？',
           answer: 'はい。作成済みのデータやメンバー設定をそのまま引き継いで、いつでもプランを切り替えられます。',
@@ -163,15 +163,15 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'フッター',
         props: {
-          brand: 'Kaze Studio',
+          brand: 'Nagi Works',
           tagline: '日々の仕事に、心地よい余白を。',
           links: ['プロダクト', '事例紹介', '料金', 'サポート', 'お問い合わせ'],
-          copyright: '© 2026 Kaze Studio',
+          copyright: '© 2026 Nagi Works',
         },
       };
     case 'web-spacer':
       return {
-        label: '区切り / 余白',
+        label: '区切り線',
         props: {
           height: 28,
           showLine: true,
@@ -179,9 +179,9 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-top-app-bar':
       return {
-        label: 'トップアプリバー',
+        label: 'ヘッダー',
         props: {
-          title: 'Kaze Studio',
+          title: 'Nagi Works',
           links: ['特徴', '事例', '料金', 'FAQ'],
           actionLabel: '無料で試す',
           showMenuIcon: true,
@@ -189,7 +189,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-nav-bar':
       return {
-        label: 'ボトムナビ',
+        label: '下部メニュー',
         props: {
           items: [
             { icon: 'home', label: 'ホーム', active: true },
@@ -201,7 +201,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-button':
       return {
-        label: 'M3 ボタン',
+        label: 'ボタン',
         props: {
           text: '今すぐ始める',
           variant: 'filled',
@@ -210,7 +210,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-button-group':
       return {
-        label: '連結ボタングループ',
+        label: '2連ボタン',
         props: {
           primaryText: 'アカウント作成',
           primaryIcon: 'arrow_forward',
@@ -220,7 +220,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-fab':
       return {
-        label: 'FAB',
+        label: '丸ボタン',
         props: {
           icon: 'edit',
           label: '新規作成',
@@ -229,22 +229,22 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-chip-group':
       return {
-        label: 'チップ群',
+        label: 'タグ・チップ',
         props: {
-          chips: ['すべて', '進行中', 'レビュー待ち', '完了'],
+          chips: ['すべて', '進行中', '確認待ち', '完了'],
           selectedIndex: 0,
         },
       };
     case 'm3-search-bar':
       return {
-        label: '検索バー',
+        label: '検索窓',
         props: {
           placeholder: 'キーワードで検索...',
         },
       };
     case 'm3-tabs':
       return {
-        label: 'タブ切り替え',
+        label: 'タブ',
         props: {
           tabs: ['概要', '詳細', 'レビュー'],
           activeIndex: 0,
@@ -252,7 +252,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-card':
       return {
-        label: 'M3 カード',
+        label: 'カード',
         props: {
           variant: 'tonal',
           eyebrow: 'HIGHLIGHT',
@@ -263,7 +263,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-list':
       return {
-        label: 'M3 リスト',
+        label: 'リスト',
         props: {
           items: [
             { icon: 'inbox', title: '受信トレイ', subtitle: '未確認のメッセージ 3 件' },
@@ -274,7 +274,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-snackbar':
       return {
-        label: 'スナックバー',
+        label: 'お知らせバー',
         props: {
           message: '変更内容を保存しました',
           actionLabel: '元に戻す',
@@ -282,7 +282,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-input':
       return {
-        label: 'テキスト入力',
+        label: '入力欄',
         props: {
           label: 'メールアドレス',
           placeholder: 'name@example.com',
@@ -291,7 +291,7 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       };
     case 'm3-switch':
       return {
-        label: 'スイッチ項目',
+        label: 'スイッチ',
         props: {
           title: 'ダイジェスト通知を受け取る',
           subtitle: '毎朝9時にその日の予定をまとめて通知します',
@@ -302,13 +302,13 @@ function getDefaultElementProps(kind: ElementKind): { label: string; props: Reco
       return {
         label: 'スライダー',
         props: {
-          label: '表示ボリューム',
+          label: '音量レベル',
           value: 68,
         },
       };
     case 'm3-progress':
       return {
-        label: 'プログレスバー',
+        label: '進捗バー',
         props: {
           label: 'プロジェクト進捗',
           value: 74,
@@ -328,8 +328,8 @@ export interface SectionTemplateMeta {
 export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
   {
     id: 'sec-header',
-    name: 'ナビゲーションヘッダー',
-    description: '上部のトップアプリバー',
+    name: 'ヘッダー',
+    description: 'ページ上部のナビゲーションバー',
     icon: 'web_asset',
     build: (palette) => ({
       id: nextId('sec'),
@@ -350,20 +350,20 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
   },
   {
     id: 'sec-hero',
-    name: 'ヒーロー（2カラム）',
-    description: 'キャッチコピー＋CTA＋右側ビジュアル',
+    name: 'トップ画面',
+    description: 'キャッチコピー＋ボタン＋右側ビジュアル',
     icon: 'featured_video',
     build: (palette) => ({
       id: nextId('sec'),
-      name: 'ヒーローセクション',
-      roleNote: '世界観と価値を一瞬で伝えるファーストビュー',
+      name: 'トップ画面',
+      roleNote: 'サービスの価値と雰囲気を伝えるファーストビュー',
       layout: 'split-left',
       contentWidth: 'wide',
       paddingY: 56,
       paddingX: 32,
       gap: 28,
       surfaceStyle: 'transparent',
-      cardRadius: 24,
+      cardRadius: 20,
       background: {
         ...createTransparentBackground(palette),
         baseType: 'gradient',
@@ -385,20 +385,20 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
   },
   {
     id: 'sec-bento',
-    name: 'Bento 特徴グリッド',
-    description: '非対称・多カラムの機能カード群',
+    name: '特徴紹介',
+    description: '見出し＋特徴カード＋数字実績の並び',
     icon: 'grid_view',
     build: (palette) => ({
       id: nextId('sec'),
-      name: '特徴 Bento グリッド',
-      roleNote: '強みや機能をリズム感よく見せる Bento 配置',
+      name: '特徴紹介',
+      roleNote: '強みや機能をわかりやすく整理するブロック',
       layout: 'bento',
       contentWidth: 'wide',
       paddingY: 48,
       paddingX: 32,
       gap: 18,
       surfaceStyle: 'card',
-      cardRadius: 24,
+      cardRadius: 20,
       background: createTransparentBackground(palette),
       dividerTop: 'none',
       dividerBottom: 'none',
@@ -406,8 +406,8 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
         createElement('web-eyebrow-heading', {
           props: {
             eyebrow: 'CAPABILITIES',
-            heading: 'デザインを自分の手に取り戻す',
-            subheading: '余白・カード質感・模様の重なりを視覚的に確かめながら組み上げられます。',
+            heading: 'チームの流れを、ひとつの画面に。',
+            subheading: '話し合い・進捗・資料をすっきりとまとめ、誰でもすぐ状況をつかめます。',
             level: 'h2',
           },
           style: { colSpan: 3 },
@@ -420,8 +420,8 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
   },
   {
     id: 'sec-pricing',
-    name: '料金・比較セクション',
-    description: '2〜3列のプランカード',
+    name: '料金プラン',
+    description: 'プランごとの比較カード',
     icon: 'payments',
     build: (palette) => ({
       id: nextId('sec'),
@@ -433,7 +433,7 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
       paddingX: 32,
       gap: 20,
       surfaceStyle: 'transparent',
-      cardRadius: 24,
+      cardRadius: 20,
       background: createTransparentBackground(palette),
       dividerTop: 'none',
       dividerBottom: 'none',
@@ -455,13 +455,13 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
   },
   {
     id: 'sec-faq',
-    name: 'FAQ・レビュー',
-    description: 'よくある質問と利用者の声',
+    name: 'FAQ・声',
+    description: '利用者の声とよくある質問',
     icon: 'quiz',
     build: (palette) => ({
       id: nextId('sec'),
       name: 'よくある質問',
-      roleNote: '導入前の疑問解消と信頼感の醸成',
+      roleNote: '導入前の疑問解消と安心感の醸成',
       layout: 'stack',
       contentWidth: 'medium',
       paddingY: 44,
@@ -487,26 +487,26 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
   },
   {
     id: 'sec-cta',
-    name: '背景画像付き CTA バナー',
-    description: '画像背景＋オーバーレイ＋登録導線',
+    name: 'お知らせバナー',
+    description: '背景画像＋登録ボタンの訴求枠',
     icon: 'campaign',
     build: (palette) => ({
       id: nextId('sec'),
-      name: 'CTA バナー',
-      roleNote: 'ページ終盤のコンバージョン・アクション誘導',
+      name: 'アクション導線',
+      roleNote: 'ページ終盤の登録・問い合わせ案内',
       layout: 'stack',
       contentWidth: 'medium',
       paddingY: 52,
       paddingX: 36,
       gap: 20,
       surfaceStyle: 'glass',
-      cardRadius: 28,
+      cardRadius: 24,
       background: {
         ...createTransparentBackground(palette),
         baseType: 'solid',
         solidColor: palette.primaryContainer,
         pattern: 'topography',
-        patternOpacity: 0.14,
+        patternOpacity: 0.12,
         patternScale: 36,
         image: {
           src: BUILTIN_ART_PRESETS[5].dataUrl,
@@ -542,20 +542,20 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
   },
   {
     id: 'sec-mobile-ui',
-    name: 'M3E アプリ枠セクション',
-    description: 'スマホ UI 風のコンテナの中に部品を配置',
+    name: 'スマホ画面枠',
+    description: 'スマホ枠の中にアプリ部品を並べる',
     icon: 'smartphone',
     build: (palette) => ({
       id: nextId('sec'),
-      name: 'M3E アプリUI ショーケース',
-      roleNote: 'アプリ画面やモバイル体験の基準コンポーネント群',
+      name: 'スマホ画面イメージ',
+      roleNote: 'モバイルアプリ画面の操作イメージ',
       layout: 'mobile-frame' as SectionLayout,
       contentWidth: 'narrow',
       paddingY: 40,
       paddingX: 24,
       gap: 14,
       surfaceStyle: 'card',
-      cardRadius: 32,
+      cardRadius: 28,
       background: createTransparentBackground(palette),
       dividerTop: 'none',
       dividerBottom: 'none',
@@ -570,7 +570,7 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
   {
     id: 'sec-footer',
     name: 'フッター',
-    description: 'ページ下部のナビゲーションとコピーライト',
+    description: 'ページ下部の案内リンクと著作権表記',
     icon: 'dock_to_bottom',
     build: (palette) => ({
       id: nextId('sec'),
@@ -582,7 +582,7 @@ export const SECTION_TEMPLATES: SectionTemplateMeta[] = [
       paddingX: 28,
       gap: 12,
       surfaceStyle: 'tonal',
-      cardRadius: 20,
+      cardRadius: 16,
       background: createTransparentBackground(palette),
       dividerTop: 'none',
       dividerBottom: 'none',

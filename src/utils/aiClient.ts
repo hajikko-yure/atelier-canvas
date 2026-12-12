@@ -177,37 +177,58 @@ JSON スキーマ:
     'web-stat-row', 'web-pricing-card', 'web-quote', 'web-faq', 'web-footer', 'web-spacer',
   ]);
 
-  const sections = (plan.sections || []).map((sec) => ({
-    id: nextId('sec'),
-    name: sec.name || 'セクション',
-    roleNote: sec.roleNote || '',
-    layout: sec.layout || 'stack',
-    contentWidth: 'wide' as const,
-    paddingY: 40,
-    paddingX: 32,
-    gap: 18,
-    surfaceStyle: sec.surfaceStyle || ('transparent' as const),
-    cardRadius: 24,
-    background: {
-      baseType: 'transparent' as const,
-      solidColor: palette.surfaceContainer,
-      gradientStart: palette.primaryContainer,
-      gradientEnd: palette.secondaryContainer,
-      gradientAngle: 135,
-      meshColors: [palette.primaryContainer, palette.secondaryContainer, palette.surfaceContainerHigh] as [string, string, string],
-      pattern: 'none' as const,
-      patternColor: palette.primary,
-      patternOpacity: 0.1,
-      patternScale: 24,
-      patternRotation: 0,
-      image: null,
-    },
-    dividerTop: 'none' as const,
-    dividerBottom: 'none' as const,
-    elements: (sec.elements || [])
-      .filter((el) => validKinds.has(el.kind))
-      .map((el) => createElement(el.kind, { props: el.props })),
-  }));
+  const validLayouts = new Set<SectionLayout>([
+    'stack', 'grid-2', 'grid-3', 'grid-4', 'split-left', 'split-right', 'bento', 'mobile-frame',
+  ]);
+  const validSurfaces = new Set(['transparent', 'card', 'glass', 'tonal', 'bordered'] as const);
+  const validPatterns = new Set([
+    'none', 'dots', 'grid', 'diagonal', 'waves', 'topography', 'checker', 'cross', 'rings', 'diamonds', 'bricks', 'noise',
+  ]);
+
+  const sections = (plan.sections || []).map((sec) => {
+    const safeLayout: SectionLayout =
+      sec.layout && validLayouts.has(sec.layout) ? sec.layout : 'stack';
+    const safeSurface =
+      sec.surfaceStyle && validSurfaces.has(sec.surfaceStyle as any)
+        ? sec.surfaceStyle
+        : 'transparent';
+    return {
+      id: nextId('sec'),
+      name: sec.name || 'セクション',
+      roleNote: sec.roleNote || '',
+      layout: safeLayout,
+      contentWidth: 'wide' as const,
+      paddingY: 40,
+      paddingX: 32,
+      gap: 18,
+      surfaceStyle: safeSurface as 'transparent' | 'card' | 'glass' | 'tonal' | 'bordered',
+      cardRadius: 24,
+      background: {
+        baseType: 'transparent' as const,
+        solidColor: palette.surfaceContainer,
+        gradientStart: palette.primaryContainer,
+        gradientEnd: palette.secondaryContainer,
+        gradientAngle: 135,
+        meshColors: [palette.primaryContainer, palette.secondaryContainer, palette.surfaceContainerHigh] as [string, string, string],
+        pattern: 'none' as const,
+        patternColor: palette.primary,
+        patternOpacity: 0.1,
+        patternScale: 24,
+        patternRotation: 0,
+        image: null,
+      },
+      dividerTop: 'none' as const,
+      dividerBottom: 'none' as const,
+      elements: (sec.elements || [])
+        .filter((el) => el && validKinds.has(el.kind))
+        .map((el) => createElement(el.kind, { props: el.props })),
+    };
+  });
+
+  const safePattern =
+    plan.pattern && validPatterns.has(plan.pattern)
+      ? (plan.pattern as ProjectDocument['pageBackground']['pattern'])
+      : baseDoc.pageBackground.pattern;
 
   return {
     ...baseDoc,
@@ -230,7 +251,7 @@ JSON スキーマ:
       ...baseDoc.pageBackground,
       solidColor: palette.surface,
       patternColor: palette.primary,
-      pattern: (plan.pattern as any) || baseDoc.pageBackground.pattern,
+      pattern: safePattern,
     },
     sections: sections.length > 0 ? sections : baseDoc.sections,
     updatedAt: new Date().toISOString(),

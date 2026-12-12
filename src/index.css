@@ -7,8 +7,32 @@
     height: 100%;
     margin: 0;
     font-family: "Noto Sans JP", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    color: #0f172a;
-    background-color: #f1f5f9;
+    color: #18181b;
+    background-color: #f3f3f1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4cf transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #d4d4cf;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #a1a19a;
   }
 }
 
@@ -17,26 +41,53 @@
   user-select: none;
 }
 
-.studio-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  color: #475569;
-  margin-bottom: 4px;
+@layer components {
+  .studio-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #52524e;
+    margin-bottom: 4px;
+  }
+
+  .studio-input {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #e5e5e2;
+    background-color: #ffffff;
+    padding: 6px 10px;
+    color: #18181b;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .studio-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
 }
 
-.studio-input {
-  width: 100%;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  padding: 7px 10px;
-  color: #0f172a;
-  outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+.inline-editable {
+  border-radius: 4px;
+  transition: outline-color 0.12s ease, background-color 0.12s ease;
 }
 
-.studio-input:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+.inline-editable:hover {
+  outline: 1px dashed rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.studio-toast {
+  animation: toast-enter 0.18s ease-out forwards;
 }
